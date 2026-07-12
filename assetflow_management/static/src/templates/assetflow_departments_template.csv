@@ -1,0 +1,4 @@
+Department,Parent Department,Manager Email,Active
+Engineering,,manager.engineering@example.com,Active
+Facilities,,manager.facilities@example.com,Active
+Field Ops (East),Field Ops,head.fieldops@example.com,Inactive

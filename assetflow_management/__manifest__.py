@@ -1,0 +1,37 @@
+{
+    "name": "AssetFlow Management",
+    "version": "19.0.1.0.0",
+    "summary": "Asset, allocation, booking, maintenance, and audit workflows",
+    "author": "Devansh Shah",
+    "license": "LGPL-3",
+    "depends": ["base", "mail", "hr", "web"],
+    "external_dependencies": {
+        "python": ["openpyxl"],
+    },
+    "data": [
+        "security/groups.xml",
+        "security/ir.model.access.csv",
+        "security/record_rules.xml",
+        "data/sequence.xml",
+        "data/cron.xml",
+        "data/mail_templates.xml",
+        "views/asset_scan_views.xml",
+        "views/asset_label_report.xml",
+        "views/asset_workflow_report.xml",
+        "views/assetflow_views.xml",
+        "views/import_views.xml",
+        "views/menu.xml",
+        "views/res_users_views.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "assetflow_management/static/src/css/assetflow_dashboard.css",
+            "assetflow_management/static/src/js/assetflow_asset_list_view.js",
+            "assetflow_management/static/src/js/assetflow_dashboard.js",
+            "assetflow_management/static/src/xml/assetflow_list_buttons.xml",
+            "assetflow_management/static/src/xml/assetflow_dashboard.xml",
+        ],
+    },
+    "application": True,
+    "installable": True,
+}

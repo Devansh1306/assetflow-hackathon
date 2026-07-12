@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_asset_label" model="ir.actions.report">
+        <field name="name">Asset Label</field>
+        <field name="model">asset.asset</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">assetflow_management.report_asset_label</field>
+        <field name="report_file">assetflow_management.report_asset_label</field>
+        <field name="binding_model_id" ref="model_asset_asset"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Asset Label - %s' % (object.asset_tag or 'Asset')</field>
+    </record>
+
+    <template id="report_asset_label">
+        <t t-call="web.html_container">
+            <t t-set="label_size" t-value="docs.env.context.get('asset_label_size', 'label_95_50')"/>
+            <style>
+                @page {
+                    size: 95mm 50mm;
+                    margin: 4mm;
+                }
+                .o_asset_label_page {
+                    display: flex;
+                    align-items: flex-start;
+                    justify-content: flex-start;
+                    box-sizing: border-box;
+                }
+                .o_asset_label {
+                    width: 87mm;
+                    min-height: 42mm;
+                    border: 1px solid #202020;
+                    border-radius: 2mm;
+                    display: flex;
+                    justify-content: space-between;
+                    gap: 4mm;
+                    padding: 4mm;
+                    box-sizing: border-box;
+                    font-family: Arial, sans-serif;
+                    page-break-inside: avoid;
+                }
+                .o_asset_label__details {
+                    flex: 1 1 auto;
+                    min-width: 0;
+                }
+                .o_asset_label__title {
+                    font-size: 12pt;
+                    font-weight: 700;
+                    letter-spacing: 0.4pt;
+                    margin-bottom: 3mm;
+                }
+                .o_asset_label__row {
+                    margin-bottom: 2mm;
+                    font-size: 9pt;
+                    line-height: 1.25;
+                }
+                .o_asset_label__label {
+                    display: block;
+                    font-weight: 700;
+                    color: #444;
+                }
+                .o_asset_label__value {
+                    display: block;
+                    word-break: break-word;
+                }
+                .o_asset_label__qr {
+                    flex: 0 0 26mm;
+                    width: 26mm;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+                .o_asset_label__qr img,
+                .o_asset_label__qr_placeholder {
+                    width: 24mm;
+                    height: 24mm;
+                    border: 1px solid #202020;
+                    object-fit: contain;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 10pt;
+                    font-weight: 700;
+                }
+                <t t-if="label_size == 'label_100_50'">
+                    @page { size: 100mm 50mm; margin: 4mm; }
+                    .o_asset_label { width: 92mm; min-height: 42mm; }
+                </t>
+                <t t-if="label_size == 'a4'">
+                    @page { size: A4 portrait; margin: 12mm; }
+                    .o_asset_label_page { min-height: 273mm; }
+                    .o_asset_label { width: 95mm; min-height: 50mm; }
+                </t>
+            </style>
+            <t t-foreach="docs" t-as="doc">
+                <div class="page o_asset_label_page">
+                    <div class="o_asset_label">
+                        <div class="o_asset_label__details">
+                            <div class="o_asset_label__title">ASSET LABEL</div>
+                            <div class="o_asset_label__row">
+                                <span class="o_asset_label__label">Asset Tag</span>
+                                <span class="o_asset_label__value" t-esc="doc.asset_tag or '-'"/>
+                            </div>
+                            <div class="o_asset_label__row">
+                                <span class="o_asset_label__label">Asset Name</span>
+                                <span class="o_asset_label__value" t-esc="doc.name or '-'"/>
+                            </div>
+                            <div class="o_asset_label__row">
+                                <span class="o_asset_label__label">Location</span>
+                                <span class="o_asset_label__value" t-esc="doc.location or '-'"/>
+                            </div>
+                        </div>
+                        <div class="o_asset_label__qr">
+                            <img t-if="doc.qr_image" t-att-src="image_data_uri(doc.qr_image)" alt="QR Code"/>
+                            <div t-if="not doc.qr_image" class="o_asset_label__qr_placeholder">QR</div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asset_category_tree" model="ir.ui.view">
+        <field name="name">asset.asset.category.list</field>
+        <field name="model">asset.asset.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="warranty_months"/>
+                <field name="asset_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_category_form" model="ir.ui.view">
+        <field name="name">asset.asset.category.form</field>
+        <field name="model">asset.asset.category</field>
+        <field name="arch" type="xml">
+            <form string="Asset Category">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="warranty_months"/>
+                            <field name="active"/>
+                            <field name="manager_user_id"/>
+                            <field name="department_head_user_id"/>
+                        </group>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_asset_search" model="ir.ui.view">
+        <field name="name">asset.asset.search</field>
+        <field name="model">asset.asset</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="asset_tag"/>
+                <field name="serial_number"/>
+                <field name="category_id"/>
+                <field name="department_id"/>
+                <field name="location"/>
+                <filter string="Available" name="available" domain="[('lifecycle_state','=','available')]"/>
+                <filter string="Allocated" name="allocated" domain="[('lifecycle_state','=','allocated')]"/>
+                <filter string="Bookable" name="bookable" domain="[('is_bookable','=',True)]"/>
+                <group>
+                    <filter string="Category" name="group_category" context="{'group_by': 'category_id'}"/>
+                    <filter string="Department" name="group_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Status" name="group_status" context="{'group_by': 'lifecycle_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_asset_asset_tree" model="ir.ui.view">
+        <field name="name">asset.asset.list</field>
+        <field name="model">asset.asset</field>
+        <field name="arch" type="xml">
+            <list js_class="assetflow_asset_list_view">
+                <field name="asset_tag"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="department_id"/>
+                <field name="current_holder_id"/>
+                <field name="location"/>
+                <field name="lifecycle_state"/>
+                <field name="condition_state"/>
+                <field name="is_bookable"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_asset_form" model="ir.ui.view">
+        <field name="name">asset.asset.form</field>
+        <field name="model">asset.asset</field>
+        <field name="arch" type="xml">
+            <form string="Asset">
+                <header>
+                    <button name="action_open_label_print_wizard" type="object" string="Print Label" class="btn-primary"/>
+                    <button name="%(action_asset_scan_wizard)d" type="action" string="Scan Desk" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="asset_tag" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="name"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="serial_number"/>
+                            <field name="department_id"/>
+                            <field name="manager_id"/>
+                            <field name="location"/>
+                        </group>
+                        <group>
+                            <field name="acquisition_date"/>
+                            <field name="acquisition_cost"/>
+                            <field name="condition_state"/>
+                            <field name="lifecycle_state"/>
+                            <field name="is_bookable"/>
+                            <field name="overdue_allocation_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="qr_image" widget="image" readonly="1" class="oe_avatar"/>
+                        </group>
+                        <group>
+                            <field name="qr_payload" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                    <notebook>
+                        <page string="Allocation History">
+                            <field name="allocation_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="request_type"/>
+                                    <field name="employee_id"/>
+                                    <field name="department_id"/>
+                                    <field name="state"/>
+                                    <field name="expected_return_date"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Bookings">
+                            <field name="booking_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="employee_id"/>
+                                    <field name="start_datetime"/>
+                                    <field name="end_datetime"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Maintenance">
+                            <field name="maintenance_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="priority"/>
+                                    <field name="requester_id"/>
+                                    <field name="state"/>
+                                    <field name="request_date"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_allocation_search" model="ir.ui.view">
+        <field name="name">asset.asset.allocation.search</field>
+        <field name="model">asset.asset.allocation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter string="Pending Approval" name="requested" domain="[('state','=','requested')]"/>
+                <filter string="Overdue" name="overdue" domain="[('is_overdue','=',True)]"/>
+                <group>
+                    <filter string="Type" name="group_request_type" context="{'group_by': 'request_type'}"/>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_asset_allocation_tree" model="ir.ui.view">
+        <field name="name">asset.asset.allocation.list</field>
+        <field name="model">asset.asset.allocation</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="request_type"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="expected_return_date"/>
+                <field name="state"/>
+                <field name="is_overdue"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_allocation_form" model="ir.ui.view">
+        <field name="name">asset.asset.allocation.form</field>
+        <field name="model">asset.asset.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Asset Allocation">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'requested' or not can_approve" groups="assetflow_management.group_assetflow_manager,assetflow_management.group_assetflow_department_head,assetflow_management.group_assetflow_admin"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state != 'requested' or not can_approve" groups="assetflow_management.group_assetflow_manager,assetflow_management.group_assetflow_department_head,assetflow_management.group_assetflow_admin"/>
+                    <button name="action_mark_returned" type="object" string="Mark Returned" class="btn-secondary" invisible="request_type != 'return' or state in ('returned','rejected','cancelled')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,requested,approved,active,returned,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="request_type"/>
+                            <field name="asset_id"/>
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                            <field name="from_employee_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="requested_by_id" readonly="1"/>
+                            <field name="approver_id" readonly="1"/>
+                            <field name="request_date" readonly="1"/>
+                            <field name="approval_date" readonly="1"/>
+                            <field name="expected_return_date"/>
+                            <field name="actual_return_date" readonly="1"/>
+                            <field name="can_approve" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="reason"/>
+                        <field name="return_notes"/>
+                        <field name="condition_check_in"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_booking_calendar" model="ir.ui.view">
+        <field name="name">asset.asset.booking.calendar</field>
+        <field name="model">asset.asset.booking</field>
+        <field name="arch" type="xml">
+            <calendar string="Resource Bookings" date_start="start_datetime" date_stop="end_datetime" color="asset_id">
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="employee_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_asset_booking_tree" model="ir.ui.view">
+        <field name="name">asset.asset.booking.list</field>
+        <field name="model">asset.asset.booking</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="employee_id"/>
+                <field name="purpose"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_booking_form" model="ir.ui.view">
+        <field name="name">asset.asset.booking.form</field>
+        <field name="model">asset.asset.booking</field>
+        <field name="arch" type="xml">
+            <form string="Resource Booking">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft' or not can_manage"/>
+                    <button name="action_mark_ongoing" type="object" string="Start" invisible="state != 'confirmed' or not can_manage"/>
+                    <button name="action_complete" type="object" string="Complete" invisible="state not in ('confirmed','ongoing') or not can_manage"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('completed','cancelled') or not can_manage"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,ongoing,completed,cancelled"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="asset_id"/>
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                            <field name="can_manage" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="purpose"/>
+                            <field name="start_datetime"/>
+                            <field name="end_datetime"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_maintenance_tree" model="ir.ui.view">
+        <field name="name">asset.maintenance.request.list</field>
+        <field name="model">asset.maintenance.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="requester_id"/>
+                <field name="priority"/>
+                <field name="technician_name"/>
+                <field name="state"/>
+                <field name="request_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_maintenance_form" model="ir.ui.view">
+        <field name="name">asset.maintenance.request.form</field>
+        <field name="model">asset.maintenance.request</field>
+        <field name="arch" type="xml">
+            <form string="Maintenance Request">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'pending' or not can_manage" groups="assetflow_management.group_assetflow_manager,assetflow_management.group_assetflow_admin,assetflow_management.group_assetflow_department_head"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state != 'pending' or not can_manage" groups="assetflow_management.group_assetflow_manager,assetflow_management.group_assetflow_admin,assetflow_management.group_assetflow_department_head"/>
+                    <button name="action_assign_technician" type="object" string="Assign Technician" invisible="state != 'approved' or not can_manage" groups="assetflow_management.group_assetflow_manager,assetflow_management.group_assetflow_admin"/>
+                    <button name="action_start" type="object" string="Start Work" invisible="state != 'assigned' or not can_manage" groups="assetflow_management.group_assetflow_manager,assetflow_management.group_assetflow_admin"/>
+                    <button name="action_resolve" type="object" string="Resolve" invisible="state != 'in_progress' or not can_manage" groups="assetflow_management.group_assetflow_manager,assetflow_management.group_assetflow_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,approved,assigned,in_progress,resolved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="asset_id"/>
+                            <field name="requester_id"/>
+                            <field name="priority"/>
+                        </group>
+                        <group>
+                            <field name="request_date" readonly="1"/>
+                            <field name="approved_date" readonly="1"/>
+                            <field name="resolved_date" readonly="1"/>
+                            <field name="technician_name"/>
+                            <field name="technician_email"/>
+                            <field name="can_manage" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="issue_description"/>
+                    <field name="resolution_notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_audit_cycle_tree" model="ir.ui.view">
+        <field name="name">asset.audit.cycle.list</field>
+        <field name="model">asset.audit.cycle</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="scope_type"/>
+                <field name="department_id"/>
+                <field name="location"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="discrepancy_count"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_audit_cycle_form" model="ir.ui.view">
+        <field name="name">asset.audit.cycle.form</field>
+        <field name="model">asset.audit.cycle</field>
+        <field name="arch" type="xml">
+            <form string="Audit Cycle">
+                <header>
+                    <button name="action_generate_lines" type="object" string="Generate Assets" invisible="state == 'closed'"/>
+                    <button name="action_start" type="object" string="Start Audit" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_close" type="object" string="Close Audit" class="btn-primary" invisible="state != 'in_progress'" groups="assetflow_management.group_assetflow_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,closed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="scope_type"/>
+                            <field name="department_id" invisible="scope_type != 'department'"/>
+                            <field name="location" invisible="scope_type != 'location'"/>
+                        </group>
+                        <group>
+                            <field name="start_date"/>
+                            <field name="end_date"/>
+                            <field name="auditor_ids" widget="many2many_tags"/>
+                            <field name="asset_count" readonly="1"/>
+                            <field name="discrepancy_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="asset_id" readonly="1"/>
+                            <field name="expected_location" readonly="1"/>
+                            <field name="actual_location"/>
+                            <field name="verification_status"/>
+                            <field name="notes"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asset_assets" model="ir.actions.act_window">
+        <field name="name">Assets</field>
+        <field name="res_model">asset.asset</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_asset_asset_search"/>
+    </record>
+
+    <record id="action_asset_categories" model="ir.actions.act_window">
+        <field name="name">Asset Categories</field>
+        <field name="res_model">asset.asset.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_asset_allocations" model="ir.actions.act_window">
+        <field name="name">Allocations &amp; Transfers</field>
+        <field name="res_model">asset.asset.allocation</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_asset_allocation_search"/>
+    </record>
+
+    <record id="action_asset_bookings" model="ir.actions.act_window">
+        <field name="name">Resource Bookings</field>
+        <field name="res_model">asset.asset.booking</field>
+        <field name="view_mode">calendar,list,form</field>
+    </record>
+
+    <record id="action_asset_maintenance" model="ir.actions.act_window">
+        <field name="name">Maintenance</field>
+        <field name="res_model">asset.maintenance.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_asset_audits" model="ir.actions.act_window">
+        <field name="name">Audit Cycles</field>
+        <field name="res_model">asset.audit.cycle</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_asset_departments" model="ir.actions.act_window">
+        <field name="name">Departments</field>
+        <field name="res_model">hr.department</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_asset_employees" model="ir.actions.act_window">
+        <field name="name">Employees</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_assetflow_dashboard_form" model="ir.ui.view">
+        <field name="name">assetflow.dashboard.form</field>
+        <field name="model">assetflow.dashboard</field>
+        <field name="arch" type="xml">
+            <form string="AssetFlow Dashboard">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="asset_total_count" readonly="1"/>
+                            <field name="available_asset_count" readonly="1"/>
+                            <field name="allocated_asset_count" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="maintenance_asset_count" readonly="1"/>
+                            <field name="active_booking_count" readonly="1"/>
+                            <field name="pending_transfer_count" readonly="1"/>
+                            <field name="overdue_return_count" readonly="1"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_open_assets" type="object" string="Assets" class="btn-primary"/>
+                        <button name="action_open_allocations" type="object" string="Transfers"/>
+                        <button name="action_open_bookings" type="object" string="Bookings"/>
+                        <button name="action_open_maintenance" type="object" string="Maintenance"/>
+                        <button name="action_open_logs" type="object" string="Activity Logs"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_assetflow_dashboard" model="ir.actions.act_window">
+        <field name="name">AssetFlow Dashboard</field>
+        <field name="res_model">assetflow.dashboard</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="view_asset_activity_log_search" model="ir.ui.view">
+        <field name="name">asset.activity.log.search</field>
+        <field name="model">asset.activity.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="asset_id"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <filter string="Alerts" name="alerts" domain="[('activity_type','=','alert')]"/>
+                <filter string="Critical" name="critical" domain="[('severity','=','critical')]"/>
+                <group>
+                    <filter string="Type" name="group_activity_type" context="{'group_by': 'activity_type'}"/>
+                    <filter string="Department" name="group_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Severity" name="group_severity" context="{'group_by': 'severity'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_asset_activity_log_list" model="ir.ui.view">
+        <field name="name">asset.activity.log.list</field>
+        <field name="model">asset.activity.log</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="activity_datetime"/>
+                <field name="activity_type"/>
+                <field name="severity"/>
+                <field name="asset_id"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="performed_by_id"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_activity_log_form" model="ir.ui.view">
+        <field name="name">asset.activity.log.form</field>
+        <field name="model">asset.activity.log</field>
+        <field name="arch" type="xml">
+            <form string="Activity Log">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="activity_datetime" readonly="1"/>
+                            <field name="activity_type" readonly="1"/>
+                            <field name="severity" readonly="1"/>
+                            <field name="asset_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="department_id" readonly="1"/>
+                            <field name="performed_by_id" readonly="1"/>
+                            <field name="allocation_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="name" readonly="1"/>
+                    <field name="details" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asset_activity_logs" model="ir.actions.act_window">
+        <field name="name">Activity Logs</field>
+        <field name="res_model">asset.activity.log</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_asset_activity_log_search"/>
+    </record>
+
+    <record id="view_asset_asset_graph" model="ir.ui.view">
+        <field name="name">asset.asset.graph</field>
+        <field name="model">asset.asset</field>
+        <field name="arch" type="xml">
+            <graph string="Asset Lifecycle" type="bar">
+                <field name="category_id"/>
+                <field name="id" type="measure"/>
+                <field name="lifecycle_state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_asset_asset_pivot" model="ir.ui.view">
+        <field name="name">asset.asset.pivot</field>
+        <field name="model">asset.asset</field>
+        <field name="arch" type="xml">
+            <pivot string="Asset Analysis">
+                <field name="category_id" type="row"/>
+                <field name="department_id" type="col"/>
+                <field name="id" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_asset_maintenance_graph" model="ir.ui.view">
+        <field name="name">asset.maintenance.request.graph</field>
+        <field name="model">asset.maintenance.request</field>
+        <field name="arch" type="xml">
+            <graph string="Maintenance Frequency" type="bar">
+                <field name="asset_id"/>
+                <field name="id" type="measure"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_asset_activity_log_graph" model="ir.ui.view">
+        <field name="name">asset.activity.log.graph</field>
+        <field name="model">asset.activity.log</field>
+        <field name="arch" type="xml">
+            <graph string="Activity Breakdown" type="bar">
+                <field name="activity_type"/>
+                <field name="id" type="measure"/>
+                <field name="severity"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_asset_activity_log_pivot" model="ir.ui.view">
+        <field name="name">asset.activity.log.pivot</field>
+        <field name="model">asset.activity.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Activity Pivot">
+                <field name="department_id" type="row"/>
+                <field name="activity_type" type="col"/>
+                <field name="id" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_assetflow_analytics_report_form" model="ir.ui.view">
+        <field name="name">assetflow.analytics.report.form</field>
+        <field name="model">assetflow.analytics.report</field>
+        <field name="arch" type="xml">
+            <form string="Reports &amp; Analytics">
+                <header>
+                    <button name="action_export_xlsx" type="object" string="Download Analytics Excel" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>AssetFlow Reports &amp; Analytics</h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <field name="summary_html" readonly="1"/>
+                    <group string="Workbook Includes">
+                        <div class="o_form_label">Department-wise allocation report</div>
+                        <div class="o_form_label">Most used assets</div>
+                        <div class="o_form_label">Maintenance frequency</div>
+                        <div class="o_form_label">Booking heatmap</div>
+                        <div class="o_form_label">Overdue return list</div>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asset_reports" model="ir.actions.act_window">
+        <field name="name">Reports &amp; Analytics</field>
+        <field name="res_model">assetflow.analytics.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+    </record>
+
+    <record id="action_assetflow_dashboard_client" model="ir.actions.client">
+        <field name="name">AssetFlow Dashboard</field>
+        <field name="tag">assetflow_management.dashboard</field>
+    </record>
+</odoo>

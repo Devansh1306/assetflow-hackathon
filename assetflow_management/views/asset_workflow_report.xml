@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_asset_allocation_workflow" model="ir.actions.report">
+        <field name="name">Allocation Workflow PDF</field>
+        <field name="model">asset.asset.allocation</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">assetflow_management.report_asset_allocation_workflow</field>
+        <field name="report_file">assetflow_management.report_asset_allocation_workflow</field>
+        <field name="print_report_name">'Allocation - %s' % (object.name or 'Request')</field>
+    </record>
+
+    <record id="action_report_asset_booking_workflow" model="ir.actions.report">
+        <field name="name">Booking Workflow PDF</field>
+        <field name="model">asset.asset.booking</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">assetflow_management.report_asset_booking_workflow</field>
+        <field name="report_file">assetflow_management.report_asset_booking_workflow</field>
+        <field name="print_report_name">'Booking - %s' % (object.name or 'Booking')</field>
+    </record>
+
+    <record id="action_report_asset_maintenance_workflow" model="ir.actions.report">
+        <field name="name">Maintenance Workflow PDF</field>
+        <field name="model">asset.maintenance.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">assetflow_management.report_asset_maintenance_workflow</field>
+        <field name="report_file">assetflow_management.report_asset_maintenance_workflow</field>
+        <field name="print_report_name">'Maintenance - %s' % (object.name or 'Maintenance')</field>
+    </record>
+
+    <record id="action_report_asset_audit_workflow" model="ir.actions.report">
+        <field name="name">Audit Workflow PDF</field>
+        <field name="model">asset.audit.cycle</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">assetflow_management.report_asset_audit_workflow</field>
+        <field name="report_file">assetflow_management.report_asset_audit_workflow</field>
+        <field name="print_report_name">'Audit - %s' % (object.name or 'Audit')</field>
+    </record>
+
+    <template id="assetflow_workflow_report_layout">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style>
+                            .af-wrap {
+                                font-family: 'DejaVu Sans', sans-serif;
+                                color: #153046;
+                            }
+                            .af-hero {
+                                background: linear-gradient(135deg, #164f78, #1f9aa5);
+                                color: #fff;
+                                padding: 18px 22px;
+                                border-radius: 16px;
+                                margin-bottom: 18px;
+                            }
+                            .af-kicker {
+                                font-size: 11px;
+                                text-transform: uppercase;
+                                letter-spacing: 1px;
+                                opacity: 0.9;
+                                margin-bottom: 6px;
+                            }
+                            .af-title {
+                                font-size: 22px;
+                                font-weight: 700;
+                                margin: 0;
+                            }
+                            .af-subtitle {
+                                font-size: 11px;
+                                margin-top: 6px;
+                                opacity: 0.95;
+                            }
+                            .af-grid {
+                                width: 100%;
+                                border-collapse: separate;
+                                border-spacing: 0 10px;
+                            }
+                            .af-grid td {
+                                background: #f6fafc;
+                                border: 1px solid #d7e6ef;
+                                border-radius: 10px;
+                                padding: 10px 12px;
+                                vertical-align: top;
+                                width: 50%;
+                            }
+                            .af-label {
+                                font-size: 10px;
+                                text-transform: uppercase;
+                                letter-spacing: 0.8px;
+                                color: #5e7a8c;
+                                margin-bottom: 4px;
+                            }
+                            .af-value {
+                                font-size: 13px;
+                                font-weight: 600;
+                                color: #173247;
+                            }
+                            .af-section {
+                                margin-top: 18px;
+                            }
+                            .af-section h3 {
+                                font-size: 14px;
+                                margin: 0 0 8px 0;
+                                color: #164f78;
+                            }
+                            .af-box {
+                                border: 1px solid #d7e6ef;
+                                border-radius: 12px;
+                                background: #fff;
+                                padding: 12px 14px;
+                                min-height: 56px;
+                            }
+                            .af-table {
+                                width: 100%;
+                                border-collapse: collapse;
+                                margin-top: 8px;
+                            }
+                            .af-table th {
+                                background: #ecf5f8;
+                                color: #21455f;
+                                font-size: 10px;
+                                text-transform: uppercase;
+                                padding: 8px;
+                                border: 1px solid #d7e6ef;
+                            }
+                            .af-table td {
+                                padding: 8px;
+                                border: 1px solid #d7e6ef;
+                                font-size: 11px;
+                            }
+                        </style>
+                        <div class="af-wrap">
+                            <div class="af-hero">
+                                <div class="af-kicker">Ganpat University AssetFlow</div>
+                                <h2 class="af-title"><t t-out="doc._get_workflow_pdf_title()"/></h2>
+                                <div class="af-subtitle">
+                                    Reference:
+                                    <strong><t t-out="doc.display_name"/></strong>
+                                </div>
+                            </div>
+                            <table class="af-grid">
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="af-label">Asset</div>
+                                            <div class="af-value"><t t-out="doc._get_workflow_pdf_asset_name()"/></div>
+                                        </td>
+                                        <td>
+                                            <div class="af-label">Status</div>
+                                            <div class="af-value"><t t-out="doc._get_workflow_pdf_status_label()"/></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="af-label">Department</div>
+                                            <div class="af-value"><t t-out="doc._get_workflow_pdf_department_name()"/></div>
+                                        </td>
+                                        <td>
+                                            <div class="af-label">Primary Contact</div>
+                                            <div class="af-value"><t t-out="doc._get_workflow_pdf_contact_name()"/></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="af-section">
+                                <h3>Workflow Summary</h3>
+                                <div class="af-box">
+                                    <t t-out="doc._get_workflow_pdf_summary()"/>
+                                </div>
+                            </div>
+
+                            <div class="af-section">
+                                <h3>Detailed Snapshot</h3>
+                                <table class="af-table">
+                                    <tbody>
+                                        <t t-foreach="doc._get_workflow_pdf_lines()" t-as="line">
+                                            <tr>
+                                                <th><t t-out="line[0]"/></th>
+                                                <td><t t-out="line[1]"/></td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_asset_allocation_workflow">
+        <t t-call="assetflow_management.assetflow_workflow_report_layout"/>
+    </template>
+
+    <template id="report_asset_booking_workflow">
+        <t t-call="assetflow_management.assetflow_workflow_report_layout"/>
+    </template>
+
+    <template id="report_asset_maintenance_workflow">
+        <t t-call="assetflow_management.assetflow_workflow_report_layout"/>
+    </template>
+
+    <template id="report_asset_audit_workflow">
+        <t t-call="assetflow_management.assetflow_workflow_report_layout"/>
+    </template>
+</odoo>

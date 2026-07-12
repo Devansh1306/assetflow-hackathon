@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="assetflow_management.Dashboard" owl="1">
+        <div class="o_assetflow_dashboard">
+            <t t-if="state.loading">
+                <div class="o_assetflow_loading">Loading AssetFlow dashboard...</div>
+            </t>
+            <t t-else="">
+                <section class="o_assetflow_hero">
+                    <div class="o_assetflow_hero_copy">
+                        <div class="o_assetflow_kicker">Ganpat University AssetFlow</div>
+                        <h1>Asset command dashboard with live operations, imports, audits, and reports.</h1>
+                        <p>
+                            Dynamic control panel for allocation, maintenance, returns, bookings, and Excel-driven master sync.
+                        </p>
+                        <div class="o_assetflow_scope">
+                            <t t-foreach="scopeBadges" t-as="badge" t-key="badge.type + badge.label">
+                                <span t-att-class="'o_assetflow_badge o_assetflow_badge_' + badge.type">
+                                    <t t-esc="badge.label"/>
+                                </span>
+                            </t>
+                        </div>
+                    </div>
+                    <div class="o_assetflow_hero_panel">
+                        <div class="o_assetflow_util_label">Utilization Snapshot</div>
+                        <div class="o_assetflow_util_value">
+                            <t t-esc="stats.utilization_pct or 0"/>%
+                        </div>
+                        <div class="o_assetflow_util_meta">
+                            <span><t t-esc="stats.allocated_assets or 0"/> allocated</span>
+                            <span><t t-esc="stats.booked_assets or 0"/> reserved</span>
+                            <span><t t-esc="stats.available_assets or 0"/> free</span>
+                        </div>
+                        <button type="button" class="btn btn-light" t-on-click="() => this.openAction('reports')">Open Reports</button>
+                    </div>
+                </section>
+
+                <section class="o_assetflow_tabs">
+                    <button t-att-class="state.activeTab === 'overview' ? 'active' : ''" t-on-click="() => this.setTab('overview')">Overview</button>
+                    <button t-att-class="state.activeTab === 'operations' ? 'active' : ''" t-on-click="() => this.setTab('operations')">Operations</button>
+                    <button t-att-class="state.activeTab === 'imports' ? 'active' : ''" t-on-click="() => this.setTab('imports')">Imports</button>
+                    <button t-att-class="state.activeTab === 'audit' ? 'active' : ''" t-on-click="() => this.setTab('audit')">Audit &amp; Reports</button>
+                </section>
+
+                <section class="o_assetflow_stats">
+                    <t t-foreach="overviewCards" t-as="card" t-key="card.key">
+                        <article t-att-class="'o_assetflow_stat_card tone_' + card.tone">
+                            <div class="o_assetflow_stat_icon"><i t-att-class="card.icon"/></div>
+                            <div>
+                                <div class="o_assetflow_stat_value"><t t-esc="card.value"/></div>
+                                <div class="o_assetflow_stat_label"><t t-esc="card.label"/></div>
+                            </div>
+                        </article>
+                    </t>
+                </section>
+
+                <t t-if="state.activeTab === 'overview'">
+                    <section class="o_assetflow_grid">
+                        <article class="o_assetflow_panel o_assetflow_panel_large">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Lifecycle Breakdown</h3>
+                                <button type="button" class="btn btn-link" t-on-click="() => this.openAction('assets')">Open assets</button>
+                            </div>
+                            <div class="o_assetflow_progress_list">
+                                <t t-foreach="state.payload.lifecycle_breakdown" t-as="item" t-key="item.key">
+                                    <div class="o_assetflow_progress_item">
+                                        <div class="o_assetflow_progress_meta">
+                                            <span><t t-esc="item.label"/></span>
+                                            <strong><t t-esc="item.count"/></strong>
+                                        </div>
+                                        <div class="o_assetflow_progress_track">
+                                            <div class="o_assetflow_progress_fill" t-att-style="'width:' + this.lifecycleWidth(item.count) + '%'"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </article>
+
+                        <article class="o_assetflow_panel">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Top Categories</h3>
+                            </div>
+                            <ul class="o_assetflow_rank_list">
+                                <t t-foreach="state.payload.top_categories" t-as="item" t-key="item.name">
+                                    <li><span><t t-esc="item.name"/></span><strong><t t-esc="item.count"/></strong></li>
+                                </t>
+                            </ul>
+                        </article>
+
+                        <article class="o_assetflow_panel">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Department Spread</h3>
+                            </div>
+                            <ul class="o_assetflow_rank_list">
+                                <t t-foreach="state.payload.top_departments" t-as="item" t-key="item.name">
+                                    <li><span><t t-esc="item.name"/></span><strong><t t-esc="item.count"/></strong></li>
+                                </t>
+                            </ul>
+                        </article>
+                    </section>
+
+                    <section class="o_assetflow_grid">
+                        <article class="o_assetflow_panel o_assetflow_panel_large">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Recent Activity</h3>
+                                <button type="button" class="btn btn-link" t-on-click="() => this.openAction('logs')">All logs</button>
+                            </div>
+                            <div class="o_assetflow_timeline">
+                                <t t-foreach="state.payload.recent_logs" t-as="log" t-key="log.id">
+                                    <div class="o_assetflow_timeline_item">
+                                        <div class="o_assetflow_timeline_dot"/>
+                                        <div>
+                                            <div class="o_assetflow_timeline_title"><t t-esc="log.name"/></div>
+                                            <div class="o_assetflow_timeline_meta">
+                                                <span><t t-esc="this.many2oneName(log.asset_id)"/></span>
+                                                <span><t t-esc="this.formatDateTime(log.activity_datetime)"/></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </article>
+
+                        <article class="o_assetflow_panel">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Escalations</h3>
+                            </div>
+                            <div class="o_assetflow_alert_stack">
+                                <div class="o_assetflow_alert o_assetflow_alert_critical">
+                                    <span>Overdue Returns</span>
+                                    <strong><t t-esc="stats.overdue_returns or 0"/></strong>
+                                </div>
+                                <div class="o_assetflow_alert o_assetflow_alert_warning">
+                                    <span>Open Maintenance</span>
+                                    <strong><t t-esc="stats.open_maintenance or 0"/></strong>
+                                </div>
+                                <div class="o_assetflow_alert o_assetflow_alert_info">
+                                    <span>Audit Cycles</span>
+                                    <strong><t t-esc="stats.audit_cycles or 0"/></strong>
+                                </div>
+                            </div>
+                        </article>
+                    </section>
+                </t>
+
+                <t t-if="state.activeTab === 'operations'">
+                    <section class="o_assetflow_ops_grid">
+                        <button type="button" class="o_assetflow_action_card" t-on-click="() => this.openAction('assets')">
+                            <h3>Asset Registry</h3>
+                            <p>Search, update, and track ownership and lifecycle state.</p>
+                        </button>
+                        <button type="button" class="o_assetflow_action_card" t-on-click="() => this.openAction('allocations')">
+                            <h3>Allocation &amp; Transfer</h3>
+                            <p>Handle requests, approvals, returns, and double-allocation prevention.</p>
+                        </button>
+                        <button type="button" class="o_assetflow_action_card" t-on-click="() => this.openAction('bookings')">
+                            <h3>Resource Booking</h3>
+                            <p>Manage shared assets with time-bound reservations and conflict control.</p>
+                        </button>
+                        <button type="button" class="o_assetflow_action_card" t-on-click="() => this.openAction('maintenance')">
+                            <h3>Maintenance Board</h3>
+                            <p>Move requests across pending, assigned, in-progress, and resolved states.</p>
+                        </button>
+                    </section>
+
+                    <section class="o_assetflow_grid">
+                        <article class="o_assetflow_panel">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Upcoming Bookings</h3>
+                            </div>
+                            <ul class="o_assetflow_data_list">
+                                <t t-foreach="state.payload.upcoming_bookings" t-as="item" t-key="item.id">
+                                    <li>
+                                        <strong><t t-esc="this.many2oneName(item.asset_id)"/></strong>
+                                        <span><t t-esc="this.many2oneName(item.employee_id)"/></span>
+                                        <span><t t-esc="this.formatDateTime(item.start_datetime)"/></span>
+                                    </li>
+                                </t>
+                            </ul>
+                        </article>
+
+                        <article class="o_assetflow_panel">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Open Maintenance Queue</h3>
+                            </div>
+                            <ul class="o_assetflow_data_list">
+                                <t t-foreach="state.payload.open_maintenance" t-as="item" t-key="item.id">
+                                    <li>
+                                        <strong><t t-esc="item.name"/></strong>
+                                        <span><t t-esc="this.many2oneName(item.asset_id)"/></span>
+                                        <span><t t-esc="item.state"/></span>
+                                    </li>
+                                </t>
+                            </ul>
+                        </article>
+
+                        <article class="o_assetflow_panel">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Overdue Returns</h3>
+                            </div>
+                            <ul class="o_assetflow_data_list">
+                                <t t-foreach="state.payload.overdue_returns" t-as="item" t-key="item.id">
+                                    <li>
+                                        <strong><t t-esc="this.many2oneName(item.asset_id)"/></strong>
+                                        <span><t t-esc="this.many2oneName(item.employee_id)"/></span>
+                                        <span><t t-esc="item.expected_return_date"/></span>
+                                    </li>
+                                </t>
+                            </ul>
+                        </article>
+                    </section>
+                </t>
+
+                <t t-if="state.activeTab === 'imports'">
+                    <section class="o_assetflow_ops_grid">
+                        <button type="button" class="o_assetflow_action_card" t-on-click="() => this.openAction('imports')">
+                            <h3>Import Masters</h3>
+                            <p>Upload departments, categories, and employee-role mappings through Excel.</p>
+                        </button>
+                        <button type="button" class="o_assetflow_action_card" t-on-click="() => this.openAction('asset_import')">
+                            <h3>Import Assets</h3>
+                            <p>Bulk create or update assets from structured Excel sheets.</p>
+                        </button>
+                        <button type="button" class="o_assetflow_action_card" t-on-click="() => this.openAction('assets')">
+                            <h3>Asset Directory</h3>
+                            <p>Validate imported results immediately in the live asset register.</p>
+                        </button>
+                    </section>
+                    <section class="o_assetflow_panel">
+                        <div class="o_assetflow_panel_head">
+                            <h3>Import Coverage</h3>
+                        </div>
+                        <div class="o_assetflow_import_grid">
+                            <div><strong>Departments</strong><span>Department, Parent Department, Manager Email, Active</span></div>
+                            <div><strong>Categories</strong><span>Category, Code, Warranty Months, Manager Email, Department Head Email</span></div>
+                            <div><strong>Employees</strong><span>Name, Email, Department, Roles, Categories</span></div>
+                            <div><strong>Assets</strong><span>Asset Name, Asset Tag, Serial Number, Category, Department, Location, Condition, Bookable, Acquisition Cost</span></div>
+                        </div>
+                    </section>
+                </t>
+
+                <t t-if="state.activeTab === 'audit'">
+                    <section class="o_assetflow_grid">
+                        <article class="o_assetflow_panel">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Audit Cycles</h3>
+                                <button type="button" class="btn btn-link" t-on-click="() => this.openAction('audits')">Open audits</button>
+                            </div>
+                            <ul class="o_assetflow_data_list">
+                                <t t-foreach="state.payload.audit_cycles" t-as="item" t-key="item.id">
+                                    <li>
+                                        <strong><t t-esc="item.name"/></strong>
+                                        <span><t t-esc="this.many2oneName(item.department_id)"/></span>
+                                        <span><t t-esc="item.discrepancy_count"/> discrepancies</span>
+                                    </li>
+                                </t>
+                            </ul>
+                        </article>
+
+                        <article class="o_assetflow_panel">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Maintenance Lanes</h3>
+                            </div>
+                            <ul class="o_assetflow_rank_list">
+                                <t t-foreach="state.payload.maintenance_lane_counts" t-as="item" t-key="item.state">
+                                    <li><span><t t-esc="item.state"/></span><strong><t t-esc="item.count"/></strong></li>
+                                </t>
+                            </ul>
+                        </article>
+
+                        <article class="o_assetflow_panel">
+                            <div class="o_assetflow_panel_head">
+                                <h3>Analytics Actions</h3>
+                            </div>
+                            <div class="o_assetflow_cta_stack">
+                                <button type="button" class="btn btn-primary" t-on-click="() => this.openAction('reports')">Asset Analytics</button>
+                                <button type="button" class="btn btn-secondary" t-on-click="() => this.openAction('logs')">Activity Pivot</button>
+                                <button type="button" class="btn btn-secondary" t-on-click="() => this.openAction('maintenance')">Maintenance Analysis</button>
+                            </div>
+                        </article>
+                    </section>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>

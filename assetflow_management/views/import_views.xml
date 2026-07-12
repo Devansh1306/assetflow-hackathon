@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asset_master_import_list" model="ir.ui.view">
+        <field name="name">asset.master.import.list</field>
+        <field name="model">asset.master.import</field>
+        <field name="arch" type="xml">
+            <list string="AssetFlow Imports">
+                <field name="name"/>
+                <field name="import_type"/>
+                <field name="file_name"/>
+                <field name="create_date" string="Uploaded On"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_asset_master_import_form" model="ir.ui.view">
+        <field name="name">asset.master.import.form</field>
+        <field name="model">asset.master.import</field>
+        <field name="arch" type="xml">
+            <form string="Import AssetFlow Masters via Excel">
+                <header>
+                    <button name="action_import" string="Process Import" type="object" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_download_template" string="Download Template" type="object" class="btn-secondary"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,imported,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="import_type"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="import_type"/>
+                            <field name="file" filename="file_name"/>
+                            <field name="file_name" invisible="True"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Import Logs" invisible="not log">
+                            <field name="log" readonly="1"/>
+                        </page>
+                        <page string="Format Guide">
+                            <group>
+                                <div class="o_form_label">Departments: Department, Parent Department, Manager Email, Active</div>
+                                <div class="o_form_label">Categories: Category, Code, Warranty Months, Manager Email, Department Head Email</div>
+                                <div class="o_form_label">Employees: Name, Email, Department, Roles, Categories</div>
+                                <div class="o_form_label">Assets: Asset Name, Asset Tag, Serial Number, Category, Department, Location, Condition, Bookable, Acquisition Cost</div>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asset_master_import" model="ir.actions.act_window">
+        <field name="name">Import Masters via Excel</field>
+        <field name="res_model">asset.master.import</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_import_type': 'department'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Upload your Excel sheet for AssetFlow masters.</p>
+            <p>Supported imports: Departments, Categories, Employees &amp; Roles.</p>
+        </field>
+    </record>
+
+    <record id="action_asset_import_assets" model="ir.actions.act_window">
+        <field name="name">Import Assets via Excel</field>
+        <field name="res_model">asset.master.import</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'default_import_type': 'asset'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Upload your Excel sheet for assets.</p>
+            <p>Supported columns: Asset Name, Asset Tag, Serial Number, Category, Department, Location, Condition, Bookable, Acquisition Cost.</p>
+        </field>
+    </record>
+</odoo>

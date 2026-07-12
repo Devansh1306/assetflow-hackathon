@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_asset_label_print_wizard_form" model="ir.ui.view">
+        <field name="name">asset.label.print.wizard.form</field>
+        <field name="model">asset.label.print.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Print Asset Label">
+                <group>
+                    <field name="asset_id" readonly="1"/>
+                    <field name="label_size" widget="radio"/>
+                </group>
+                <footer>
+                    <button name="action_print_label" type="object" string="Print" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_asset_scan_wizard_form" model="ir.ui.view">
+        <field name="name">asset.scan.wizard.form</field>
+        <field name="model">asset.scan.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Asset Scan Desk">
+                <group>
+                    <field name="operation"/>
+                    <field name="scan_input" placeholder="Scan QR content or paste asset tag like AF-0012"/>
+                </group>
+                <group>
+                    <group invisible="operation != 'allocate'">
+                        <field name="employee_id"/>
+                        <field name="department_id"/>
+                        <field name="expected_return_date"/>
+                        <field name="reason"/>
+                    </group>
+                    <group invisible="operation != 'return'">
+                        <field name="notes"/>
+                    </group>
+                    <group invisible="operation != 'audit'">
+                        <field name="audit_cycle_id"/>
+                        <field name="audit_status"/>
+                        <field name="actual_location"/>
+                        <field name="notes"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_process_scan" type="object" string="Process Scan" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asset_scan_wizard" model="ir.actions.act_window">
+        <field name="name">Asset Scan Desk</field>
+        <field name="res_model">asset.scan.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_asset_scan_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

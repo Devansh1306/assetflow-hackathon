@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_asset_employee_visibility" model="ir.rule">
+        <field name="name">AssetFlow Employee Asset Visibility</field>
+        <field name="model_id" ref="model_asset_asset"/>
+        <field name="groups" eval="[(4, ref('assetflow_management.group_assetflow_employee'))]"/>
+        <field name="domain_force">
+            (
+                [(1, '=', 1)]
+                if user.has_group('base.group_system') or user.has_group('assetflow_management.group_assetflow_admin')
+                else
+                (
+                    ['|', '|',
+                        ('current_holder_id.user_id', '=', user.id),
+                        ('department_id', 'in', user.assetflow_department_ids.ids),
+                        ('category_id', 'in', user.assetflow_category_ids.ids)
+                    ]
+                    if (user.assetflow_department_ids or user.assetflow_category_ids)
+                    else
+                    [('current_holder_id.user_id', '=', user.id)]
+                )
+            )
+        </field>
+    </record>
+
+    <record id="rule_asset_allocation_employee_visibility" model="ir.rule">
+        <field name="name">AssetFlow Employee Allocation Visibility</field>
+        <field name="model_id" ref="model_asset_asset_allocation"/>
+        <field name="groups" eval="[(4, ref('assetflow_management.group_assetflow_employee'))]"/>
+        <field name="domain_force">
+            (
+                [(1, '=', 1)]
+                if user.has_group('base.group_system') or user.has_group('assetflow_management.group_assetflow_admin')
+                else
+                ['|', '|', '|',
+                    ('requested_by_id.user_id', '=', user.id),
+                    ('employee_id.user_id', '=', user.id),
+                    ('department_id', 'in', user.assetflow_department_ids.ids),
+                    ('asset_id.category_id', 'in', user.assetflow_category_ids.ids)
+                ]
+            )
+        </field>
+    </record>
+
+    <record id="rule_asset_booking_employee_visibility" model="ir.rule">
+        <field name="name">AssetFlow Employee Booking Visibility</field>
+        <field name="model_id" ref="model_asset_asset_booking"/>
+        <field name="groups" eval="[(4, ref('assetflow_management.group_assetflow_employee'))]"/>
+        <field name="domain_force">
+            (
+                [(1, '=', 1)]
+                if user.has_group('base.group_system') or user.has_group('assetflow_management.group_assetflow_admin')
+                else
+                ['|', '|',
+                    ('employee_id.user_id', '=', user.id),
+                    ('department_id', 'in', user.assetflow_department_ids.ids),
+                    ('asset_id.category_id', 'in', user.assetflow_category_ids.ids)
+                ]
+            )
+        </field>
+    </record>
+
+    <record id="rule_asset_maintenance_employee_visibility" model="ir.rule">
+        <field name="name">AssetFlow Employee Maintenance Visibility</field>
+        <field name="model_id" ref="model_asset_maintenance_request"/>
+        <field name="groups" eval="[(4, ref('assetflow_management.group_assetflow_employee'))]"/>
+        <field name="domain_force">
+            (
+                [(1, '=', 1)]
+                if user.has_group('base.group_system') or user.has_group('assetflow_management.group_assetflow_admin')
+                else
+                ['|', '|',
+                    ('requester_id.user_id', '=', user.id),
+                    ('asset_id.department_id', 'in', user.assetflow_department_ids.ids),
+                    ('asset_id.category_id', 'in', user.assetflow_category_ids.ids)
+                ]
+            )
+        </field>
+    </record>
+
+    <record id="rule_asset_audit_manager_visibility" model="ir.rule">
+        <field name="name">AssetFlow Audit Visibility</field>
+        <field name="model_id" ref="model_asset_audit_cycle"/>
+        <field name="groups" eval="[(4, ref('assetflow_management.group_assetflow_department_head'))]"/>
+        <field name="domain_force">
+            (
+                [(1, '=', 1)]
+                if user.has_group('base.group_system') or user.has_group('assetflow_management.group_assetflow_admin')
+                else
+                ['|',
+                    ('department_id', 'in', user.assetflow_department_ids.ids),
+                    ('auditor_ids.user_id', '=', user.id)
+                ]
+            )
+        </field>
+    </record>
+
+    <record id="rule_asset_activity_log_visibility" model="ir.rule">
+        <field name="name">AssetFlow Activity Log Visibility</field>
+        <field name="model_id" ref="model_asset_activity_log"/>
+        <field name="groups" eval="[(4, ref('assetflow_management.group_assetflow_employee'))]"/>
+        <field name="domain_force">
+            (
+                [(1, '=', 1)]
+                if user.has_group('base.group_system') or user.has_group('assetflow_management.group_assetflow_admin')
+                else
+                ['|', '|',
+                    ('employee_id.user_id', '=', user.id),
+                    ('department_id', 'in', user.assetflow_department_ids.ids),
+                    ('asset_id.category_id', 'in', user.assetflow_category_ids.ids)
+                ]
+            )
+        </field>
+    </record>
+</odoo>

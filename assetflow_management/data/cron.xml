@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ir_cron_assetflow_overdue_returns" model="ir.cron">
+        <field name="name">AssetFlow Overdue Return Alerts</field>
+        <field name="model_id" ref="model_assetflow_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_flag_overdue_returns()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+
+    <record id="ir_cron_assetflow_near_return_alerts" model="ir.cron">
+        <field name="name">AssetFlow Near Return Alerts</field>
+        <field name="model_id" ref="model_assetflow_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_send_near_return_alerts()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_asset_asset" model="ir.sequence">
+        <field name="name">Asset Tag</field>
+        <field name="code">asset.asset</field>
+        <field name="prefix">AF-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_asset_allocation" model="ir.sequence">
+        <field name="name">Asset Allocation Request</field>
+        <field name="code">asset.asset.allocation</field>
+        <field name="prefix">AL-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_asset_booking" model="ir.sequence">
+        <field name="name">Asset Booking</field>
+        <field name="code">asset.asset.booking</field>
+        <field name="prefix">BK-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_asset_maintenance_request" model="ir.sequence">
+        <field name="name">Asset Maintenance</field>
+        <field name="code">asset.maintenance.request</field>
+        <field name="prefix">MT-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="seq_asset_audit_cycle" model="ir.sequence">
+        <field name="name">Asset Audit Cycle</field>
+        <field name="code">asset.audit.cycle</field>
+        <field name="prefix">AU-</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

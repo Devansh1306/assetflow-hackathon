@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_assetflow_root" name="AssetFlow" sequence="10" groups="base.group_user"/>
+
+    <menuitem id="menu_assetflow_dashboard" name="Dashboard" parent="menu_assetflow_root" action="action_assetflow_dashboard_client" sequence="10"/>
+    <menuitem id="menu_assetflow_assets" name="Assets" parent="menu_assetflow_root" action="action_asset_assets" sequence="20"/>
+    <menuitem id="menu_assetflow_asset_import" name="Import Assets via Excel" parent="menu_assetflow_root" action="action_asset_import_assets" sequence="25" groups="assetflow_management.group_assetflow_admin,assetflow_management.group_assetflow_manager"/>
+    <menuitem id="menu_assetflow_allocations" name="Allocation &amp; Transfer" parent="menu_assetflow_root" action="action_asset_allocations" sequence="30"/>
+    <menuitem id="menu_assetflow_bookings" name="Resource Booking" parent="menu_assetflow_root" action="action_asset_bookings" sequence="40"/>
+    <menuitem id="menu_assetflow_maintenance" name="Maintenance" parent="menu_assetflow_root" action="action_asset_maintenance" sequence="50"/>
+    <menuitem id="menu_assetflow_scan" name="Scan Desk" parent="menu_assetflow_root" action="action_asset_scan_wizard" sequence="55"/>
+    <menuitem id="menu_assetflow_audits" name="Audit" parent="menu_assetflow_root" action="action_asset_audits" sequence="60"/>
+    <menuitem id="menu_assetflow_reports" name="Reports" parent="menu_assetflow_root" action="action_asset_reports" sequence="63"/>
+    <menuitem id="menu_assetflow_logs" name="Activity Logs" parent="menu_assetflow_root" action="action_asset_activity_logs" sequence="65"/>
+
+    <menuitem id="menu_assetflow_config_root" name="Organization Setup" parent="menu_assetflow_root" sequence="70" groups="assetflow_management.group_assetflow_admin"/>
+    <menuitem id="menu_assetflow_categories" name="Categories" parent="menu_assetflow_config_root" action="action_asset_categories" sequence="10"/>
+    <menuitem id="menu_assetflow_departments" name="Departments" parent="menu_assetflow_config_root" action="action_asset_departments" sequence="20"/>
+    <menuitem id="menu_assetflow_employees" name="Employees" parent="menu_assetflow_config_root" action="action_asset_employees" sequence="30"/>
+    <menuitem id="menu_assetflow_imports" name="Import Masters via Excel" parent="menu_assetflow_config_root" action="action_asset_master_import" sequence="40" groups="assetflow_management.group_assetflow_admin,assetflow_management.group_assetflow_manager"/>
+</odoo>

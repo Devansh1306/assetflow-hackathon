@@ -1,0 +1,419 @@
+.o_action_manager .o_assetflow_dashboard {
+    --assetflow-bg: linear-gradient(135deg, #f3f6fb 0%, #edf4f2 100%);
+    --assetflow-panel: #ffffff;
+    --assetflow-border: #dbe5e1;
+    --assetflow-ink: #13232f;
+    --assetflow-muted: #61717d;
+    --assetflow-brand: #0f4c81;
+    --assetflow-brand-2: #138a8a;
+    --assetflow-accent: #d97a29;
+    padding: 18px;
+    background: var(--assetflow-bg);
+    min-height: calc(100vh - 120px);
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+}
+
+.o_assetflow_loading {
+    padding: 48px;
+    text-align: center;
+    color: var(--assetflow-muted);
+    font-size: 18px;
+}
+
+.o_assetflow_hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(280px, 0.9fr);
+    gap: 18px;
+    background: linear-gradient(135deg, #0f4c81 0%, #138a8a 100%);
+    border-radius: 24px;
+    padding: 28px;
+    color: #fff;
+    box-shadow: 0 24px 60px rgba(15, 76, 129, 0.18);
+}
+
+.o_assetflow_kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 11px;
+    opacity: 0.8;
+    margin-bottom: 10px;
+}
+
+.o_assetflow_hero h1 {
+    color: #fff;
+    font-size: 34px;
+    line-height: 1.15;
+    margin: 0 0 12px;
+    max-width: 840px;
+}
+
+.o_assetflow_hero p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.86);
+    max-width: 780px;
+}
+
+.o_assetflow_scope {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.o_assetflow_badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.o_assetflow_badge_role {
+    background: rgba(255, 247, 214, 0.18);
+}
+
+.o_assetflow_hero_panel {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 22px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+}
+
+.o_assetflow_util_label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.84;
+}
+
+.o_assetflow_util_value {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.o_assetflow_util_meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 13px;
+}
+
+.o_assetflow_tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.o_assetflow_tabs button {
+    border: 1px solid #cad8d2;
+    background: #fff;
+    color: var(--assetflow-ink);
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-weight: 600;
+}
+
+.o_assetflow_tabs button.active {
+    background: #123f66;
+    color: #fff;
+    border-color: #123f66;
+}
+
+.o_assetflow_stats {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.o_assetflow_stat_card {
+    background: var(--assetflow-panel);
+    border: 1px solid var(--assetflow-border);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    box-shadow: 0 10px 24px rgba(18, 36, 49, 0.05);
+}
+
+.o_assetflow_stat_icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+}
+
+.o_assetflow_stat_card.tone_slate .o_assetflow_stat_icon { background: #e5edf4; color: #27445d; }
+.o_assetflow_stat_card.tone_green .o_assetflow_stat_icon { background: #ddf8eb; color: #13804c; }
+.o_assetflow_stat_card.tone_blue .o_assetflow_stat_icon { background: #ddebff; color: #2260bf; }
+.o_assetflow_stat_card.tone_amber .o_assetflow_stat_icon { background: #fff0d6; color: #c96c19; }
+.o_assetflow_stat_card.tone_rose .o_assetflow_stat_icon { background: #ffe0e4; color: #bf3e59; }
+.o_assetflow_stat_card.tone_violet .o_assetflow_stat_icon { background: #efe5ff; color: #7042b9; }
+
+.o_assetflow_stat_value {
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 800;
+    color: var(--assetflow-ink);
+}
+
+.o_assetflow_stat_label {
+    margin-top: 5px;
+    color: var(--assetflow-muted);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.o_assetflow_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.o_assetflow_panel {
+    background: var(--assetflow-panel);
+    border: 1px solid var(--assetflow-border);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 10px 24px rgba(18, 36, 49, 0.05);
+}
+
+.o_assetflow_panel_large {
+    grid-column: span 2;
+}
+
+.o_assetflow_panel_head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.o_assetflow_panel_head h3 {
+    margin: 0;
+    color: var(--assetflow-ink);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.o_assetflow_progress_list {
+    display: grid;
+    gap: 12px;
+}
+
+.o_assetflow_progress_meta {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    color: var(--assetflow-ink);
+    font-weight: 600;
+}
+
+.o_assetflow_progress_track {
+    height: 10px;
+    background: #edf2f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.o_assetflow_progress_fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0f4c81 0%, #1d8f7d 100%);
+    border-radius: 999px;
+}
+
+.o_assetflow_rank_list,
+.o_assetflow_data_list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+}
+
+.o_assetflow_rank_list li,
+.o_assetflow_data_list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #f7faf9;
+    border: 1px solid #e6efec;
+    color: var(--assetflow-ink);
+}
+
+.o_assetflow_data_list li {
+    flex-direction: column;
+}
+
+.o_assetflow_timeline {
+    display: grid;
+    gap: 12px;
+}
+
+.o_assetflow_timeline_item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid #edf2f0;
+}
+
+.o_assetflow_timeline_item:last-child {
+    border-bottom: 0;
+}
+
+.o_assetflow_timeline_dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1b8b82;
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+.o_assetflow_timeline_title {
+    font-weight: 700;
+    color: var(--assetflow-ink);
+}
+
+.o_assetflow_timeline_meta {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    color: var(--assetflow-muted);
+    font-size: 12px;
+}
+
+.o_assetflow_alert_stack,
+.o_assetflow_cta_stack {
+    display: grid;
+    gap: 12px;
+}
+
+.o_assetflow_alert {
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+}
+
+.o_assetflow_alert_critical { background: #ffe2e2; color: #a53333; }
+.o_assetflow_alert_warning { background: #fff1d7; color: #b5651d; }
+.o_assetflow_alert_info { background: #ddefff; color: #245ba4; }
+
+.o_assetflow_ops_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.o_assetflow_action_card {
+    text-align: left;
+    border: 1px solid #ccd9d4;
+    background: linear-gradient(180deg, #ffffff 0%, #f6fbf9 100%);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 10px 24px rgba(18, 36, 49, 0.05);
+}
+
+.o_assetflow_action_card h3 {
+    margin: 0 0 10px;
+    color: var(--assetflow-ink);
+    font-size: 20px;
+}
+
+.o_assetflow_action_card p {
+    margin: 0;
+    color: var(--assetflow-muted);
+    line-height: 1.5;
+}
+
+.o_assetflow_import_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.o_assetflow_import_grid div {
+    background: #f7faf9;
+    border: 1px solid #e3ece9;
+    border-radius: 16px;
+    padding: 14px 16px;
+}
+
+.o_assetflow_import_grid strong,
+.o_assetflow_import_grid span {
+    display: block;
+}
+
+.o_assetflow_import_grid span {
+    margin-top: 6px;
+    color: var(--assetflow-muted);
+    font-size: 13px;
+}
+
+@media (max-width: 1280px) {
+    .o_assetflow_stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .o_assetflow_grid,
+    .o_assetflow_ops_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .o_assetflow_panel_large {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 860px) {
+    .o_assetflow_hero,
+    .o_assetflow_grid,
+    .o_assetflow_stats,
+    .o_assetflow_ops_grid,
+    .o_assetflow_import_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .o_assetflow_panel_large {
+        grid-column: span 1;
+    }
+
+    .o_action_manager .o_assetflow_dashboard {
+        padding: 12px;
+    }
+
+    .o_assetflow_hero {
+        padding: 20px;
+    }
+
+    .o_assetflow_hero h1 {
+        font-size: 28px;
+    }
+}

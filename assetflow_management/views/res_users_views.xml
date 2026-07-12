@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_inherit_assetflow" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.assetflow</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']" position="inside">
+                <group string="AssetFlow Roles">
+                    <field name="assetflow_admin_role"/>
+                    <field name="assetflow_manager_role"/>
+                    <field name="assetflow_department_head_role"/>
+                    <field name="assetflow_department_ids" widget="many2many_tags"/>
+                    <field name="assetflow_category_ids" widget="many2many_tags"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_simple_form_inherit_assetflow" model="ir.ui.view">
+        <field name="name">res.users.simple.form.inherit.assetflow</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_simple_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='access_groups']" position="after">
+                <group string="AssetFlow Roles">
+                    <field name="assetflow_admin_role"/>
+                    <field name="assetflow_manager_role"/>
+                    <field name="assetflow_department_head_role"/>
+                    <field name="assetflow_department_ids" widget="many2many_tags"/>
+                    <field name="assetflow_category_ids" widget="many2many_tags"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_template_asset_allocation_workflow" model="mail.template">
+        <field name="name">AssetFlow Allocation Workflow</field>
+        <field name="model_id" ref="model_asset_asset_allocation"/>
+        <field name="subject">AssetFlow Allocation Update</field>
+        <field name="email_from"></field>
+        <field name="body_html" type="html">
+            <div style="font-family:Arial,sans-serif;background:#f4f8fb;padding:24px;">
+                <div style="max-width:720px;margin:0 auto;background:#ffffff;border:1px solid #dbe7ef;border-radius:18px;overflow:hidden;">
+                    <div style="background:linear-gradient(135deg,#164f78,#1f9aa5);padding:24px 28px;color:#fff;">
+                        <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.9;">Ganpat University AssetFlow</div>
+                        <div style="font-size:26px;font-weight:700;margin-top:8px;"><t t-out="ctx.get('assetflow_event_label', 'Allocation Update')"/></div>
+                        <div style="font-size:13px;margin-top:8px;opacity:.95;">
+                            Reference <t t-out="object.name"/> for <t t-out="object.asset_id.display_name"/>
+                        </div>
+                    </div>
+                    <div style="padding:24px 28px;color:#163247;">
+                        <p style="margin-top:0;">Asset workflow action has been updated.</p>
+                        <table style="width:100%;border-collapse:collapse;">
+                            <tr><td style="padding:8px 0;color:#5a7283;">Asset</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.asset_id.display_name"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Request Type</td><td style="padding:8px 0;font-weight:600;"><t t-out="dict(object._fields['request_type'].selection).get(object.request_type)"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Employee</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.employee_id.name or '-'"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Department</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.department_id.name or '-'"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Status</td><td style="padding:8px 0;font-weight:600;"><t t-out="dict(object._fields['state'].selection).get(object.state)"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Expected Return</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.expected_return_date or '-'"/></td></tr>
+                        </table>
+                        <div style="margin-top:18px;padding:16px;background:#f6fafc;border:1px solid #dbe7ef;border-radius:12px;">
+                            <strong>Reason / Notes</strong>
+                            <div style="margin-top:8px;"><t t-out="object.reason or object.return_notes or 'No additional notes provided.'"/></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_asset_booking_workflow" model="mail.template">
+        <field name="name">AssetFlow Booking Workflow</field>
+        <field name="model_id" ref="model_asset_asset_booking"/>
+        <field name="subject">AssetFlow Booking Update</field>
+        <field name="email_from"></field>
+        <field name="body_html" type="html">
+            <div style="font-family:Arial,sans-serif;background:#f4f8fb;padding:24px;">
+                <div style="max-width:720px;margin:0 auto;background:#ffffff;border:1px solid #dbe7ef;border-radius:18px;overflow:hidden;">
+                    <div style="background:linear-gradient(135deg,#123f6a,#2a8c78);padding:24px 28px;color:#fff;">
+                        <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.9;">Ganpat University AssetFlow</div>
+                        <div style="font-size:26px;font-weight:700;margin-top:8px;"><t t-out="ctx.get('assetflow_event_label', 'Booking Update')"/></div>
+                        <div style="font-size:13px;margin-top:8px;opacity:.95;"><t t-out="object.asset_id.display_name"/> | <t t-out="object.name"/></div>
+                    </div>
+                    <div style="padding:24px 28px;color:#163247;">
+                        <table style="width:100%;border-collapse:collapse;">
+                            <tr><td style="padding:8px 0;color:#5a7283;">Booked By</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.employee_id.name"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Department</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.department_id.name or '-'"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Time Window</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.start_datetime"/> to <t t-out="object.end_datetime"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Status</td><td style="padding:8px 0;font-weight:600;"><t t-out="dict(object._fields['state'].selection).get(object.state)"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Purpose</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.purpose"/></td></tr>
+                        </table>
+                        <div style="margin-top:18px;padding:16px;background:#f6fafc;border:1px solid #dbe7ef;border-radius:12px;">
+                            <strong>Notes</strong>
+                            <div style="margin-top:8px;"><t t-out="object.notes or 'No additional notes provided.'"/></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_asset_maintenance_workflow" model="mail.template">
+        <field name="name">AssetFlow Maintenance Workflow</field>
+        <field name="model_id" ref="model_asset_maintenance_request"/>
+        <field name="subject">AssetFlow Maintenance Update</field>
+        <field name="email_from"></field>
+        <field name="body_html" type="html">
+            <div style="font-family:Arial,sans-serif;background:#f4f8fb;padding:24px;">
+                <div style="max-width:720px;margin:0 auto;background:#ffffff;border:1px solid #dbe7ef;border-radius:18px;overflow:hidden;">
+                    <div style="background:linear-gradient(135deg,#7b3f00,#c06a1b);padding:24px 28px;color:#fff;">
+                        <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.9;">Ganpat University AssetFlow</div>
+                        <div style="font-size:26px;font-weight:700;margin-top:8px;"><t t-out="ctx.get('assetflow_event_label', 'Maintenance Update')"/></div>
+                        <div style="font-size:13px;margin-top:8px;opacity:.95;"><t t-out="object.asset_id.display_name"/> | <t t-out="object.name"/></div>
+                    </div>
+                    <div style="padding:24px 28px;color:#163247;">
+                        <table style="width:100%;border-collapse:collapse;">
+                            <tr><td style="padding:8px 0;color:#5a7283;">Requester</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.requester_id.name"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Priority</td><td style="padding:8px 0;font-weight:600;"><t t-out="dict(object._fields['priority'].selection).get(object.priority)"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Technician</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.technician_name or '-'"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Status</td><td style="padding:8px 0;font-weight:600;"><t t-out="dict(object._fields['state'].selection).get(object.state)"/></td></tr>
+                        </table>
+                        <div style="margin-top:18px;padding:16px;background:#f6fafc;border:1px solid #dbe7ef;border-radius:12px;">
+                            <strong>Issue Description</strong>
+                            <div style="margin-top:8px;"><t t-out="object.issue_description"/></div>
+                        </div>
+                        <div style="margin-top:12px;padding:16px;background:#f6fafc;border:1px solid #dbe7ef;border-radius:12px;">
+                            <strong>Resolution Notes</strong>
+                            <div style="margin-top:8px;"><t t-out="object.resolution_notes or 'Pending resolution.'"/></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+
+    <record id="mail_template_asset_audit_workflow" model="mail.template">
+        <field name="name">AssetFlow Audit Workflow</field>
+        <field name="model_id" ref="model_asset_audit_cycle"/>
+        <field name="subject">AssetFlow Audit Update</field>
+        <field name="email_from"></field>
+        <field name="body_html" type="html">
+            <div style="font-family:Arial,sans-serif;background:#f4f8fb;padding:24px;">
+                <div style="max-width:720px;margin:0 auto;background:#ffffff;border:1px solid #dbe7ef;border-radius:18px;overflow:hidden;">
+                    <div style="background:linear-gradient(135deg,#58316a,#8d58a8);padding:24px 28px;color:#fff;">
+                        <div style="font-size:11px;letter-spacing:1px;text-transform:uppercase;opacity:.9;">Ganpat University AssetFlow</div>
+                        <div style="font-size:26px;font-weight:700;margin-top:8px;"><t t-out="ctx.get('assetflow_event_label', 'Audit Update')"/></div>
+                        <div style="font-size:13px;margin-top:8px;opacity:.95;"><t t-out="object.name"/></div>
+                    </div>
+                    <div style="padding:24px 28px;color:#163247;">
+                        <table style="width:100%;border-collapse:collapse;">
+                            <tr><td style="padding:8px 0;color:#5a7283;">Scope</td><td style="padding:8px 0;font-weight:600;"><t t-out="dict(object._fields['scope_type'].selection).get(object.scope_type)"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Department</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.department_id.name or '-'"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Duration</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.start_date"/> to <t t-out="object.end_date"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Assets Covered</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.asset_count"/></td></tr>
+                            <tr><td style="padding:8px 0;color:#5a7283;">Discrepancies</td><td style="padding:8px 0;font-weight:600;"><t t-out="object.discrepancy_count"/></td></tr>
+                        </table>
+                        <div style="margin-top:18px;padding:16px;background:#f6fafc;border:1px solid #dbe7ef;border-radius:12px;">
+                            <strong>Auditors</strong>
+                            <div style="margin-top:8px;"><t t-out="', '.join(object.auditor_ids.mapped('name')) or 'No auditors assigned.'"/></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>
